@@ -1,62 +1,70 @@
-<div align="center">SareeHub
+SareeHub
 Inventory and purchasing dashboard for saree retailers
 
 
 
-
-Overview · Local setup · API reference · Verification
-</div>Overview
-SareeHub brings the product catalogue, stock records, supplier details and purchase orders into one dashboard. The frontend is designed around two ways retailers count stock.
-- Individual pieces — Track each unique saree separately, such as a handwoven silk saree with a one-of-a-kind border.
-- Bulk quantities — Track identical pieces together, such as 24 cotton sarees of the same design and colour.
-Dashboard modules
-Module	What staff can do
-Products	Browse the catalogue by category and variety, then review a product’s details.
-Inventory	Check which individual pieces are available or see the remaining quantity of a bulk product.
-Suppliers	Look up contact details, update supplier records and check active status.
-Purchase orders	Review orders and their current status when planning a restock.
+Features · Stock tracking · Local setup · API reference · Testing
+Features
+Dashboard	What you can do
+Products	Browse sarees by category and variety.
+Inventory	Check individual pieces and bulk quantities.
+Suppliers	Find contact details, edit records and check supplier status.
+Purchase orders	Review order status before restocking.
+Stock tracking
+	Individual pieces	Bulk stock
+Best for	One-of-a-kind sarees	Identical sarees
+Example	A handwoven silk saree with a unique border	24 cotton sarees in the same design and colour
+What to check	Is this specific piece available?	How many pieces are left?
 Local setup
-[!IMPORTANT]
-The public repository currently points to an inaccessible frontend submodule. You’ll need a complete copy of saree-hub-frontend/ to run the app. This guide describes the intended workflows and development configuration. The npm scripts and API routes remain unverified against the published source.
+Source availability
+The frontend submodule link returned 404 during review.
+The features, npm scripts and API routes reflect the intended setup and remain unverified.
 
-1. Check the project files
-Install Git and Node.js with npm. If you already have the full source, skip the clone and open the project directory.
+1. Check requirements
+- Git
+- Node.js and npm
+- Complete frontend source with package.json and src/
+- SareeHub backend running at http://localhost:5000
+2. Get the frontend
 git clone https://github.com/abishake0604/Saree-Hub-Front-end.git
 cd Saree-Hub-Front-end/saree-hub-frontend
 ls -la
-Confirm that both package.json and src/ are present before continuing. The lockfile in the parent directory contains no app dependencies.
-2. Connect the backend
-Start the SareeHub backend separately. The expected local API base URL is http://localhost:5000/api. Check the catalogue endpoint from a terminal.
-curl -i http://localhost:5000/api/products
-A 200 OK response with product data or an empty list confirms that the catalogue endpoint is reachable.
-3. Start the frontend
-Run these commands in the directory containing the frontend’s package.json.
+- Already have the source? Open the folder containing the frontend’s package.json.
+- Folder empty? Obtain the complete frontend source before running npm.
+3. Install dependencies
 npm install
 npm run
-The second command lists the available scripts. Use the commands below if their corresponding scripts appear in the list.
-Command	Purpose
-npm run dev	Start the development server and open the URL it prints in your browser.
-npm run build	Create a production build.
-npm run lint	Check the source against the project’s lint rules.
+4. Start the app
+- Check that npm run lists a dev script.
+- Run the command below.
+- Open the local URL printed in the terminal.
+npm run dev
 API reference
-All paths are relative to http://localhost:5000/api. Use a product ID from GET /products in place of :productId. Choose the inventory endpoint that matches how the product is tracked.
-Method	Path	Returns
+- Base URL — http://localhost:5000/api
+- Product ID — Replace :productId with an ID from GET /products.
+Method	Endpoint	Data
 GET	/products	Product catalogue
-GET	/inventory/products/:productId/units	Individual stock records for one product
-GET	/inventory/bulk/:productId	Bulk quantity for one product
+GET	/inventory/products/:productId/units	Individual pieces
+GET	/inventory/bulk/:productId	Bulk quantity
 GET	/suppliers	Supplier records
-GET	/purchase-orders	Purchase orders and their statuses
-Verification
-After starting both services, use the following checklist to verify the dashboard against the backend.
-- [ ] Compare a product in the catalogue with its API record.
-- [ ] Check one individually tracked saree and one bulk product against their respective inventory endpoints.
-- [ ] Confirm that a supplier’s contact details and active status match the backend.
-- [ ] Compare a purchase order’s status with the API response.
-- [ ] Confirm that a failed request displays an error distinct from an empty catalogue.
-<details>
-<summary><strong>Troubleshooting</strong></summary>Symptom	What to check
-npm cannot find package.json	Check the working directory and confirm the frontend source is present.
-The API connection is refused	Confirm the backend is running and listening on port 5000.
-The API works in the terminal but the dashboard fails	Inspect the request URL and response in the browser’s Network tab. Check the Console for cross-origin errors.
-A product appears to have no stock	Verify the product ID and confirm that the request uses the correct inventory endpoint.
-</details>
+GET	/purchase-orders	Orders and statuses
+Check the connection
+curl -i http://localhost:5000/api/products
+Result	Meaning
+200 OK with products	The catalogue is reachable.
+200 OK with an empty list	The API returned no products.
+Connection refused	Check the backend process and port.
+Testing
+Project scripts
+Use the scripts listed by npm run.
+Command	Purpose
+npm run lint	Check code quality
+npm run build	Create a production build
+Manual checks
+- [ ] Match a product to its API record.
+- [ ] Check availability for one unique saree.
+- [ ] Compare a bulk quantity with the API response.
+- [ ] Verify a supplier’s contact details and status.
+- [ ] Confirm a purchase order’s status.
+- [ ] Check that an API error looks different from an empty catalogue.
+Back to top
