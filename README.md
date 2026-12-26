@@ -1,4 +1,5 @@
-![SareeHub — Inventory and purchasing for saree retailers](./sareehub.png)
+![SareeHub — Inventory and purchasing for saree retailers](./![Uploading sareehub.png…]()
+)
 
 **Frontend** · React · TypeScript · Tailwind CSS &nbsp; **Integration** · REST API
 
